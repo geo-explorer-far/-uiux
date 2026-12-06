@@ -1,0 +1,1645 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>视觉风格图鉴 · 前端 × 艺术流派 × 界面风格</title>
+<meta name="description" content="16 种前端视觉风格、8 种艺术流派园林转译、43 种界面视觉风格的统一图鉴：效果图、参考配色、质感要点与适用场景。">
+<style>
+:root{
+  --paper:#F4F0E8;
+  --paper-deep:#EDE7DC;
+  --card:#FFFDF9;
+  --ink:#1C1915;
+  --ink-soft:#4A443B;
+  --muted:#7A7264;
+  --line:rgba(28,25,21,.12);
+  --line-strong:rgba(28,25,21,.22);
+  --gold:#8F6B42;
+  --gold-soft:#B08B5E;
+  --dark:#16130F;
+  --serif:"Source Han Serif SC","Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  --sans:"PingFang SC","Microsoft YaHei","Noto Sans SC","Segoe UI",system-ui,sans-serif;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --wrap:1240px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:
+    radial-gradient(1100px 560px at 88% -12%, rgba(176,139,94,.13), transparent 62%),
+    radial-gradient(820px 480px at -8% 18%, rgba(107,122,98,.09), transparent 58%),
+    var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+::selection{background:rgba(143,107,66,.22)}
+img{max-width:100%}
+button{font-family:inherit}
+a{color:inherit}
+.wrap{width:min(var(--wrap),calc(100% - 48px));margin:0 auto}
+.serif{font-family:var(--serif)}
+
+/* ---------- header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(244,240,232,.84);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:38px;height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+.brand-mark{
+  width:38px;height:38px;flex:none;display:grid;place-items:center;
+  font-family:var(--serif);font-size:19px;line-height:1;color:var(--ink);
+  border:1px solid var(--line-strong);border-radius:5px;background:var(--card);
+  box-shadow:2px 2px 0 rgba(28,25,21,.12);
+}
+.brand-text{display:flex;flex-direction:column;line-height:1.2}
+.brand-text b{font-family:var(--serif);font-size:17px;font-weight:600;letter-spacing:.1em}
+.brand-text small{font-family:var(--mono);font-size:8.5px;letter-spacing:.24em;color:var(--muted);margin-top:2px}
+.nav{display:flex;gap:30px;margin-left:auto}
+.nav a{
+  font-size:13px;color:var(--ink-soft);text-decoration:none;letter-spacing:.06em;
+  padding:6px 0;position:relative;
+}
+.nav a::after{
+  content:"";position:absolute;left:0;right:100%;bottom:2px;height:1px;background:var(--gold);
+  transition:right .25s ease;
+}
+.nav a:hover::after{right:0}
+.overview-btn{
+  margin-left:2px;display:inline-flex;align-items:center;gap:8px;
+  height:38px;padding:0 18px;border-radius:999px;
+  border:1px solid var(--line-strong);background:transparent;color:var(--ink);
+  font-size:12.5px;letter-spacing:.06em;cursor:pointer;transition:.22s;
+}
+.overview-btn:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.overview-btn span{font-size:11px;opacity:.65}
+
+/* ---------- hero ---------- */
+.hero{padding:86px 0 70px}
+.hero-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:76px;align-items:center}
+.kicker{
+  display:flex;align-items:center;gap:12px;margin:0;
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.26em;
+  text-transform:uppercase;color:var(--muted);
+}
+.kicker::before{content:"";width:26px;height:1px;background:var(--gold-soft);flex:none}
+.hero h1{
+  margin:26px 0 24px;font-family:var(--serif);font-weight:600;
+  font-size:clamp(52px,6.4vw,94px);line-height:1.08;letter-spacing:.02em;
+}
+.hero h1 span{display:block;color:var(--gold);position:relative}
+.hero h1 span::after{
+  content:"";position:absolute;left:.04em;right:auto;width:2.1em;height:6px;bottom:-6px;
+  background:linear-gradient(90deg,rgba(143,107,66,.55),rgba(143,107,66,0));
+  border-radius:99px;
+}
+.lede{margin:0 0 34px;max-width:35em;font-size:15px;line-height:1.95;color:var(--ink-soft)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 26px;
+  border-radius:999px;font-size:13.5px;letter-spacing:.08em;text-decoration:none;
+  border:1px solid transparent;cursor:pointer;transition:transform .22s,background .22s,color .22s,border-color .22s;
+}
+.btn span{font-size:12px;opacity:.72}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:#332D26;transform:translateY(-1px)}
+.btn-ghost{border-color:var(--line-strong);color:var(--ink);background:transparent}
+.btn-ghost:hover{background:rgba(28,25,21,.05);transform:translateY(-1px)}
+.stats{
+  display:flex;gap:0;margin:42px 0 0;padding:22px 0 0;list-style:none;
+  border-top:1px solid var(--line);max-width:540px;
+}
+.stats li{flex:1;display:flex;flex-direction:column;gap:2px;padding-left:18px;border-left:1px solid var(--line)}
+.stats li:first-child{padding-left:0;border-left:0}
+.stats strong{font-family:var(--serif);font-size:26px;font-weight:600;line-height:1.2}
+.stats span{font-size:11px;letter-spacing:.1em;color:var(--muted)}
+
+/* hero visual: overview strip */
+.hero-visual{margin:0}
+.strip-frame{
+  position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:16px 16px 14px;
+  box-shadow:0 34px 70px -40px rgba(40,33,24,.42),0 1px 0 rgba(255,255,255,.7) inset;
+}
+.strip-head{
+  display:flex;justify-content:space-between;align-items:center;
+  font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--muted);
+  padding:0 4px 12px;
+}
+.strip-head b{font-weight:500;color:var(--ink-soft);letter-spacing:.16em}
+.strip-scroll{
+  height:472px;overflow-y:auto;overscroll-behavior:contain;border-radius:10px;
+  background:var(--paper-deep);position:relative;scrollbar-width:thin;scrollbar-color:rgba(28,25,21,.22) transparent;
+}
+.strip-scroll::-webkit-scrollbar{width:8px}
+.strip-scroll::-webkit-scrollbar-thumb{background:rgba(28,25,21,.18);border-radius:99px}
+.strip-scroll img{display:block;width:100%;height:auto}
+.strip-fade{
+  position:absolute;left:16px;right:16px;bottom:96px;height:70px;
+  background:linear-gradient(rgba(255,253,249,0),var(--card));
+  pointer-events:none;border-radius:0 0 10px 10px;
+}
+.strip-foot{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:12px 4px 2px;font-size:11px;color:var(--muted);letter-spacing:.04em;
+}
+.link-btn{
+  background:none;border:0;padding:2px 0;color:var(--gold);font-size:12px;cursor:pointer;
+  letter-spacing:.05em;border-bottom:1px solid rgba(143,107,66,.35);transition:.2s;
+}
+.link-btn:hover{color:var(--ink);border-color:var(--ink)}
+.hero-visual figcaption{text-align:right;font-size:10.5px;color:var(--muted);letter-spacing:.06em;margin-top:10px}
+
+/* ---------- sections ---------- */
+.section{padding:78px 0}
+.section + .section{border-top:1px solid var(--line)}
+section{scroll-margin-top:92px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:36px;margin-bottom:34px}
+.sec-head h2{font-family:var(--serif);font-size:clamp(30px,3.4vw,42px);font-weight:600;margin:12px 0 0;letter-spacing:.05em;line-height:1.2}
+.sec-desc{max-width:31em;margin:0 0 6px;font-size:13px;line-height:1.9;color:var(--muted)}
+
+/* filters */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px}
+.chip{
+  display:inline-flex;align-items:center;gap:9px;height:38px;padding:0 18px;
+  border-radius:999px;border:1px solid var(--line-strong);background:transparent;
+  color:var(--ink-soft);font-size:12.5px;letter-spacing:.06em;cursor:pointer;transition:.22s;
+}
+.chip span{font-family:var(--mono);font-size:10px;color:var(--muted);transition:.22s}
+.chip:hover{border-color:var(--ink)}
+.chip.is-active{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.chip.is-active span{color:rgba(244,240,232,.62)}
+
+/* ---------- gallery grid ---------- */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.card{
+  display:flex;flex-direction:column;overflow:hidden;
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  animation:cardIn .55s ease backwards;
+  transition:transform .3s ease,box-shadow .3s ease;
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 26px 52px -28px rgba(40,33,24,.4)}
+@keyframes cardIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.thumb{
+  position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;
+  background:var(--paper-deep);cursor:zoom-in;overflow:hidden;
+}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s ease}
+.card:hover .thumb img{transform:scale(1.04)}
+.badge{
+  position:absolute;top:12px;left:12px;z-index:2;
+  font-family:var(--mono);font-size:10px;letter-spacing:.14em;
+  color:var(--ink);background:rgba(255,253,249,.88);
+  border:1px solid rgba(28,25,21,.1);border-radius:999px;padding:3px 9px;
+  backdrop-filter:blur(6px);
+}
+.zoom{
+  position:absolute;right:12px;bottom:12px;z-index:2;
+  font-size:10.5px;letter-spacing:.12em;color:#fff;
+  background:rgba(20,17,14,.6);border-radius:999px;padding:5px 11px;
+  opacity:0;transform:translateY(4px);transition:.25s;backdrop-filter:blur(6px);
+}
+.card:hover .zoom{opacity:1;transform:none}
+.card-body{display:flex;flex-direction:column;flex:1;padding:19px 20px 18px}
+.title-row{display:flex;align-items:baseline;gap:10px;min-height:30px}
+.title-row h3{font-family:var(--serif);font-size:21px;font-weight:600;margin:0;letter-spacing:.03em}
+.en{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase;white-space:nowrap}
+.kw{margin:2px 0 9px;font-size:11.5px;letter-spacing:.05em;color:var(--gold)}
+.desc{
+  margin:0 0 13px;font-size:13px;line-height:1.85;color:var(--ink-soft);
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:3.85em;
+}
+.swatches{display:flex;gap:5px;margin:0 0 12px}
+.swatch{
+  flex:1;height:26px;border-radius:7px;border:1px solid rgba(28,25,21,.08);
+  background:var(--c);cursor:copy;padding:0;transition:transform .18s,box-shadow .18s;
+}
+.swatch:hover{transform:translateY(-2px);box-shadow:0 8px 14px -7px rgba(30,25,18,.55)}
+.meta{margin-top:auto;padding-top:11px;border-top:1px solid var(--line)}
+.tex{font-size:10.5px;color:var(--muted);letter-spacing:.02em;line-height:1.7}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tags span{
+  font-size:10px;color:var(--ink-soft);letter-spacing:.03em;
+  background:rgba(28,25,21,.05);border-radius:999px;padding:3px 9px;
+}
+
+/* ---------- art movements ---------- */
+.art-intro{max-width:80em;margin:-4px 0 30px;font-size:12.5px;line-height:1.95;color:var(--muted)}
+.art-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.art-card{
+  display:flex;flex-direction:column;overflow:hidden;
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  animation:cardIn .55s ease backwards;
+  transition:transform .3s ease,box-shadow .3s ease;
+}
+.art-card:hover{transform:translateY(-4px);box-shadow:0 26px 52px -28px rgba(40,33,24,.4)}
+.art-thumb{
+  position:relative;display:block;width:100%;aspect-ratio:3/4;padding:0;border:0;
+  background:var(--paper-deep);cursor:zoom-in;overflow:hidden;
+}
+.art-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s ease}
+.art-card:hover .art-thumb img{transform:scale(1.035)}
+.art-card:hover .zoom{opacity:1;transform:none}
+.art-body{display:flex;flex-direction:column;flex:1;padding:16px 17px}
+.art-title{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.art-title h3{font-family:var(--serif);font-size:18.5px;font-weight:600;margin:0;letter-spacing:.03em}
+.art-title .en{font-size:8.5px;letter-spacing:.14em}
+.art-period{margin:3px 0 8px;font-size:11px;letter-spacing:.04em;color:var(--gold)}
+.art-desc{
+  margin:0 0 12px;font-size:12.5px;line-height:1.8;color:var(--ink-soft);
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:3.5em;
+}
+.art-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}
+.art-kind{
+  font-size:10px;letter-spacing:.03em;color:var(--gold);
+  background:rgba(143,107,66,.09);border-radius:999px;padding:3px 9px;
+}
+.art-idx{font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--muted)}
+
+/* ---------- ui style library ---------- */
+.ui-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 24px}
+.ui-search{
+  display:flex;align-items:center;gap:8px;height:38px;padding:0 14px;
+  border:1px solid var(--line-strong);border-radius:999px;background:var(--card);min-width:250px;
+}
+.ui-search svg{width:14px;height:14px;color:var(--muted);flex:none}
+.ui-search input{
+  border:0;outline:0;background:transparent;font-size:12.5px;color:var(--ink);
+  width:190px;font-family:var(--sans);
+}
+.ui-search input::placeholder{color:var(--muted)}
+.ui-controls .filters{margin:0}
+.visible-count{margin-left:auto;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--muted)}
+.ui-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px 16px}
+.ui-card{
+  display:flex;flex-direction:column;overflow:hidden;
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  animation:cardIn .5s ease backwards;transition:transform .28s,box-shadow .28s;
+}
+.ui-card:hover{transform:translateY(-3px);box-shadow:0 22px 40px -26px rgba(40,33,24,.42)}
+.ui-thumb{
+  position:relative;display:block;width:100%;aspect-ratio:3/4;padding:0;border:0;
+  background:var(--paper-deep);cursor:zoom-in;overflow:hidden;
+}
+.ui-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .65s ease}
+.ui-card:hover .ui-thumb img{transform:scale(1.05)}
+.ui-card:hover .zoom{opacity:1;transform:none}
+.ui-body{display:flex;align-items:baseline;justify-content:space-between;gap:6px;padding:9px 10px 10px}
+.ui-body h3{font-family:var(--serif);font-size:13px;font-weight:600;margin:0;letter-spacing:.02em;line-height:1.35}
+.ui-cat{font-size:9px;letter-spacing:.03em;color:var(--gold);white-space:nowrap;flex:none}
+
+.ui-grid .empty{grid-column:1/-1;padding:50px 0;text-align:center;color:var(--muted);font-size:13px}
+/* ---------- palette board ---------- */
+.palette-board{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
+.p-row{display:flex;align-items:flex-start;gap:18px;padding:15px 0;border-bottom:1px solid var(--line)}
+.p-name{display:flex;flex-direction:column;min-width:120px;gap:1px;padding-top:2px}
+.p-num{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--muted)}
+.p-name b{font-family:var(--serif);font-size:15.5px;font-weight:600;letter-spacing:.03em}
+.p-name small{font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-top:1px}
+.p-swatches{display:flex;gap:6px;flex:1;min-width:0}
+.p-swatch{
+  flex:1;min-width:0;display:flex;flex-direction:column;gap:5px;
+  background:none;border:0;padding:0;cursor:copy;text-align:left;
+}
+.p-swatch i{
+  display:block;height:40px;border-radius:9px;background:var(--c);
+  border:1px solid rgba(28,25,21,.08);transition:transform .18s,box-shadow .18s;
+}
+.p-swatch:hover i{transform:translateY(-2px);box-shadow:0 10px 18px -9px rgba(30,25,18,.55)}
+.p-swatch b{font-weight:500;font-size:9.5px;color:var(--ink-soft);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-swatch em{font-style:normal;font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- guide ---------- */
+.guide-grid{
+  list-style:none;margin:0;padding:0;counter-reset:tip;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:22px;
+}
+.guide-grid li{
+  counter-increment:tip;display:flex;flex-direction:column;gap:10px;
+  background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 22px 22px;
+}
+.guide-grid li::before{
+  content:"0" counter(tip);font-family:var(--serif);font-size:34px;line-height:1;
+  color:var(--gold);opacity:.5;
+}
+.guide-grid h3{font-family:var(--serif);font-size:17px;font-weight:600;margin:0;letter-spacing:.04em}
+.guide-grid p{margin:0;font-size:12.5px;line-height:1.9;color:var(--ink-soft)}
+
+/* ---------- footer ---------- */
+.site-footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:38px}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:18px 36px;flex-wrap:wrap}
+.footer-inner p{margin:0;font-size:11.5px;letter-spacing:.05em;color:var(--muted)}
+.footer-inner strong{font-family:var(--serif);font-size:13px;font-weight:600;letter-spacing:.12em;color:var(--ink-soft)}
+.footer-inner .dot{display:inline-block;width:3px;height:3px;border-radius:50%;background:var(--gold-soft);vertical-align:middle;margin:0 8px}
+
+/* ---------- lightbox ---------- */
+.lightbox{
+  position:fixed;inset:0;z-index:100;display:none;flex-direction:column;
+  padding:18px 24px 14px;background:rgba(19,16,13,.9);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+}
+.lightbox.is-open{display:flex;animation:lbIn .26s ease both}
+@keyframes lbIn{from{opacity:0}to{opacity:1}}
+.lightbox-bar{display:flex;align-items:center;gap:16px;color:rgba(244,240,232,.92);padding:2px 2px 12px;flex:none}
+.lb-count{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:rgba(244,240,232,.55)}
+.lb-title{font-family:var(--serif);font-size:16.5px;letter-spacing:.06em}
+.lb-title small{font-family:var(--mono);font-size:9px;letter-spacing:.2em;opacity:.5;margin-left:12px;text-transform:uppercase}
+.lb-close{
+  margin-left:auto;width:38px;height:38px;flex:none;border-radius:50%;
+  border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);color:#fff;
+  font-size:14px;cursor:pointer;transition:.2s;
+}
+.lb-close:hover{background:rgba(255,255,255,.18)}
+.lightbox-stage{position:relative;display:flex;align-items:center;justify-content:center;gap:14px;flex:1;min-height:0}
+.lb-scroll{
+  max-height:calc(100vh - 196px);overflow:auto;display:flex;justify-content:center;
+  width:100%;border-radius:10px;
+}
+.lb-scroll img{
+  display:block;max-width:100%;max-height:calc(100vh - 196px);object-fit:contain;
+  border-radius:8px;box-shadow:0 40px 80px -34px rgba(0,0,0,.75);
+}
+.lightbox.is-overview .lb-scroll img{max-height:none;width:min(880px,92vw);height:auto}
+.lightbox.is-overview .lb-nav{display:none}
+.lb-nav{
+  flex:none;width:46px;height:66px;border-radius:12px;color:#fff;font-size:18px;
+  border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);
+  cursor:pointer;transition:.2s;
+}
+.lb-nav:hover{background:rgba(255,255,255,.16)}
+.lightbox-info{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:24px;
+  padding:13px 4px 4px;color:rgba(244,240,232,.78);flex:none;flex-wrap:wrap;
+}
+.lb-desc{max-width:56ch}
+.lb-desc b{display:block;font-size:11.5px;font-weight:600;letter-spacing:.05em;color:rgba(244,240,232,.95);margin-bottom:4px}
+.lb-desc p{margin:0;font-size:11.5px;line-height:1.75;color:rgba(244,240,232,.6)}
+.lb-side{display:flex;flex-direction:column;align-items:flex-end;gap:7px}
+.lb-palette{display:flex;gap:7px}
+.lb-palette button{
+  width:26px;height:26px;border-radius:50%;background:var(--c);
+  border:1px solid rgba(255,255,255,.35);cursor:copy;padding:0;
+  transition:transform .18s;box-shadow:0 2px 8px rgba(0,0,0,.35);
+}
+.lb-palette button:hover{transform:translateY(-2px)}
+.lb-hint{font-size:10px;letter-spacing:.06em;color:rgba(244,240,232,.45)}
+
+/* ---------- toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:34px;z-index:120;
+  transform:translate(-50%,14px);opacity:0;pointer-events:none;
+  display:flex;align-items:center;gap:8px;
+  background:rgba(24,21,17,.93);color:var(--paper);
+  font-size:12px;letter-spacing:.05em;padding:11px 20px;border-radius:999px;
+  box-shadow:0 18px 40px -18px rgba(0,0,0,.6);
+  transition:opacity .22s,transform .22s;
+}
+.toast::before{content:"✓";color:#B9C9A8;font-size:11px}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1080px){
+  .hero{padding:66px 0 54px}
+  .hero-grid{grid-template-columns:1fr;gap:52px}
+  .hero h1{font-size:clamp(48px,8vw,80px)}
+  .strip-scroll{height:440px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .art-grid{grid-template-columns:repeat(2,1fr)}
+  .ui-grid{grid-template-columns:repeat(4,1fr)}
+  .palette-board{grid-template-columns:1fr}
+  .guide-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:820px){
+  .nav{display:none}
+  .overview-btn{margin-left:auto}
+  .ui-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:640px){
+  .wrap{width:calc(100% - 34px)}
+  .header-inner{height:64px}
+  .hero{padding:50px 0 44px}
+  .hero h1{margin-top:20px}
+  .lede{font-size:14px}
+  .stats{margin-top:30px}
+  .stats strong{font-size:22px}
+  .stats li{padding-left:12px}
+  .section{padding:56px 0}
+  .sec-head{flex-direction:column;align-items:flex-start;gap:12px}
+  .grid{grid-template-columns:1fr;gap:20px}
+  .art-grid{grid-template-columns:1fr}
+  .ui-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .guide-grid{grid-template-columns:1fr}
+  .p-row{flex-direction:column;gap:10px}
+  .p-name{min-width:0;flex-direction:row;align-items:baseline;gap:8px}
+  .p-num{order:-1}
+  .p-name small{margin-top:0}
+  .p-swatches{width:100%}
+  .lightbox{padding:12px 14px 10px}
+  .lightbox-stage{gap:0}
+  .lb-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:38px;height:56px;opacity:.85}
+  .lb-nav.prev{left:2px}
+  .lb-nav.next{right:2px}
+  .lb-scroll{max-height:calc(100vh - 210px)}
+  .lb-scroll img{max-height:calc(100vh - 210px)}
+  .lb-desc{max-width:none}
+  .lb-side{align-items:flex-start}
+  .lightbox-info{flex-direction:column;align-items:flex-start;gap:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation-duration:.001ms !important;transition-duration:.001ms !important}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="回到顶部">
+      <span class="brand-mark" aria-hidden="true">鉴</span>
+      <span class="brand-text"><b>视觉风格图鉴</b><small>VISUAL STYLE ATLAS</small></span>
+    </a>
+    <nav class="nav" aria-label="页面导航">
+      <a href="#gallery">前端风格</a>
+      <a href="#art">艺术流派</a>
+      <a href="#ui">界面风格</a>
+      <a href="#palette">配色速查</a>
+      <a href="#guide">使用指南</a>
+    </nav>
+    <button class="overview-btn" id="overviewBtn" type="button">总览图集 <span>↗</span></button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="kicker">16 frontend styles · 8 art movements · 43 ui styles</p>
+        <h1 id="heroTitle">视觉风格<span>图鉴</span></h1>
+        <p class="lede">16 种前端视觉方向、8 种艺术流派的园林转译，以及 43 种界面视觉风格——同一座园林，三层审美参考。重复条目已合并，只留更好的那张图。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#gallery">开始浏览 <span>↓</span></a>
+          <button class="btn btn-ghost" id="overviewBtn2" type="button">总览长卷 <span>↗</span></button>
+        </div>
+        <ul class="stats">
+          <li><strong>16</strong><span>前端风格</span></li>
+          <li><strong>8</strong><span>艺术流派</span></li>
+          <li><strong>43</strong><span>界面风格</span></li>
+          <li><strong>70</strong><span>组色值</span></li>
+        </ul>
+      </div>
+
+      <figure class="hero-visual">
+        <div class="strip-frame">
+          <div class="strip-head"><b>风格总览</b><span>SCROLL ↓</span></div>
+          <div class="strip-scroll" id="stripScroll" tabindex="0" aria-label="风格总览长卷，可滚动">
+            <img src="thumbs/00_对照总览.jpg" alt="16 种前端风格对照总览">
+          </div>
+          <div class="strip-fade" aria-hidden="true"></div>
+          <div class="strip-foot">
+            <span>8 排 × 2 列 · 共 16 种</span>
+            <button class="link-btn" id="stripOpen" type="button">查看完整图集 →</button>
+          </div>
+        </div>
+        <figcaption>总览图集 · 上下滚动预览</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ================= GALLERY ================= -->
+  <section class="section" id="gallery" aria-labelledby="galleryTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">FRONTEND STYLES</p>
+          <h2 id="galleryTitle">前端视觉风格</h2>
+        </div>
+        <p class="sec-desc">16 种可直接取用的前端视觉方向，按气质分为四类：东方意境、简约质感、科技未来、复古趣味。点图看原图，点色块复制色值。</p>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="按类别筛选"></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <!-- ================= ART MOVEMENTS ================= -->
+  <section class="section" id="art" aria-labelledby="artTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">ART MOVEMENTS · GARDEN TRANSLATION</p>
+          <h2 id="artTitle">八种艺术流派</h2>
+        </div>
+        <p class="sec-desc">以苏州园林（大报恩寺）实景为视觉基准，看同一题材在八种流派笔下如何被重新讲述。</p>
+      </div>
+      <p class="art-intro">01、02、03、05、07 以园林实景为题材进行风格化演绎；04 风格派、06 构成主义、08 瑞士国际主义因流派本身以抽象几何或平面排版为核心，故改用最能体现该流派特征的纯示意图呈现，不再套用园林照片。</p>
+      <div class="art-grid" id="artGrid"></div>
+    </div>
+  </section>
+
+  <!-- ================= UI STYLES ================= -->
+  <section class="section" id="ui" aria-labelledby="uiTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">UI STYLE LIBRARY</p>
+          <h2 id="uiTitle">界面风格</h2>
+        </div>
+        <p class="sec-desc">43 种界面视觉风格，按气质筛选或直接搜索。与前端风格、艺术流派重复的条目已合并，保留更好的效果图；点图可看原图。</p>
+      </div>
+      <div class="ui-controls">
+        <label class="ui-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input id="uiSearch" type="search" placeholder="搜索风格，如：复古 / 玻璃 / 移动" autocomplete="off">
+        </label>
+        <div class="filters" id="uiFilters" role="group" aria-label="按界面风格类别筛选"></div>
+        <span class="visible-count" id="uiCount"></span>
+      </div>
+      <div class="ui-grid" id="uiGrid"></div>
+    </div>
+  </section>
+
+  <!-- ================= PALETTE ================= -->
+  <section class="section" id="palette" aria-labelledby="paletteTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">PALETTES</p>
+          <h2 id="paletteTitle">配色速查</h2>
+        </div>
+        <p class="sec-desc">从效果图中取样整理的参考色，点任意色块即可复制。建议按 60 / 30 / 10 分配：底色、结构色、强调色。</p>
+      </div>
+      <div class="palette-board" id="paletteBoard"></div>
+    </div>
+  </section>
+
+  <!-- ================= GUIDE ================= -->
+  <section class="section" id="guide" aria-labelledby="guideTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">HOW TO PICK</p>
+          <h2 id="guideTitle">使用指南</h2>
+        </div>
+        <p class="sec-desc">四条经验，帮你把「看图」变成「能落地的版式决定」。</p>
+      </div>
+      <ol class="guide-grid">
+        <li>
+          <h3>先定情绪，再挑风格</h3>
+          <p>想要安静高级 → 01 / 08 / 13 / 16；文化叙事 → 02 / 05 / 12 / 15；未来力量 → 03 / 04 / 07 / 10 / 14；年轻娱乐 → 06 / 09 / 11。先想清楚访客该有什么感觉，再对照编号挑图。</p>
+        </li>
+        <li>
+          <h3>一页只用一个主风格</h3>
+          <p>主风格决定气质，最多再加一个中性底座（纸白 / 深黑 / 米色）承接内容。两套强风格硬凑，页面会立刻显得不专业。</p>
+        </li>
+        <li>
+          <h3>配色按 60 / 30 / 10 分配</h3>
+          <p>60% 底色（大面积留白或深色）、30% 结构色（卡片、分隔线、边框）、10% 强调色（只给 CTA 和关键数字）。强调色越少，越显贵。</p>
+        </li>
+        <li>
+          <h3>图像与字体要同源</h3>
+          <p>选图看质感（颗粒 / 磨砂 / 墨晕 / 金属），选字看年代（宋体配水墨、无衬线配科技、圆体配黏土）。两者气质一致，页面才「整」。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p><strong>视觉风格图鉴</strong><span class="dot"></span>16 前端风格 · 8 艺术流派 · 43 界面风格 · 70 组色值</p>
+    <p>示意图片由 AI 生成，仅作风格参考<span class="dot"></span>离线可用，无需联网</p>
+    <p>2026 · 12</p>
+  </div>
+</footer>
+
+<!-- ================= LIGHTBOX ================= -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片查看器" aria-hidden="true">
+  <div class="lightbox-bar">
+    <span class="lb-count" id="lbCount"></span>
+    <span class="lb-title" id="lbTitle"></span>
+    <button class="lb-close" id="lbClose" type="button" aria-label="关闭">✕</button>
+  </div>
+  <div class="lightbox-stage">
+    <button class="lb-nav prev" id="lbPrev" type="button" aria-label="上一张">←</button>
+    <div class="lb-scroll" id="lbScroll"><img id="lbImg" src="" alt=""></div>
+    <button class="lb-nav next" id="lbNext" type="button" aria-label="下一张">→</button>
+  </div>
+  <div class="lightbox-info" id="lbInfo"></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <p style="max-width:640px;margin:24px auto;padding:16px;border:1px solid #ccc;background:#fff;color:#222;font-family:sans-serif;">
+    本页需要启用 JavaScript 才能浏览图鉴。你也可以直接打开文件夹中 01–16 的图片与「前端风格对照图集.png」。
+  </p>
+</noscript>
+
+<script>
+/* ============================================================
+   数据：16 种风格（编号 / 名称 / 关键词 / 配色 / 质感 / 场景）
+   ============================================================ */
+const STYLES = [
+  {
+    id: "01", name: "极简主义", en: "Minimal", cat: "micro",
+    keywords: "大留白 · 细线条 · 强网格 · 低色彩",
+    desc: "巨大标题占住首屏，装饰删到只剩一条细线。留白成为主角，信息层级靠尺度与字重，而不是颜色。",
+    texture: "纸白底 · 极细分割线 · 无阴影",
+    tags: ["企业官网", "产品落地页", "作品集"],
+    palette: [
+      { hex: "#F5F4F2", role: "纸白" }, { hex: "#E9E8E4", role: "浅灰" },
+      { hex: "#B9B7B3", role: "中灰" }, { hex: "#151515", role: "墨黑" }
+    ],
+    thumb: "thumbs/01_极简主义.jpg", full: "01_极简主义.png"
+  },
+  {
+    id: "02", name: "新中式国风", en: "Chinese", cat: "east",
+    keywords: "宣纸质感 · 书法大字 · 金石旧金",
+    desc: "宣纸底、书法大字与朱红印章搭出东方骨架，暖褐与旧金负责贵气，山水意象让页面自己讲故事。",
+    texture: "宣纸肌理 · 墨晕笔触 · 金石点缀",
+    tags: ["文旅", "茶饮文创", "品牌宣传"],
+    palette: [
+      { hex: "#F4EFE5", role: "宣纸" }, { hex: "#1F3A46", role: "黛青" },
+      { hex: "#8A5A33", role: "赭石" }, { hex: "#A9784A", role: "旧金" },
+      { hex: "#9C3A2D", role: "印泥" }
+    ],
+    thumb: "thumbs/02_新中式国风.jpg", full: "02_新中式国风.png"
+  },
+  {
+    id: "03", name: "玻璃拟态", en: "Glassmorphism", cat: "tech",
+    keywords: "磨砂半透明 · 高光描边 · 景深模糊",
+    desc: "真实景致虚化成一片柔焦，磨砂卡片浮在其上。通透感和层次感几乎不需要解释。",
+    texture: "毛玻璃 · 1px 白描边 · 柔投影",
+    tags: ["App 首页", "活动页", "展示型站点"],
+    palette: [
+      { hex: "#8FB8B5", role: "雾青" }, { hex: "#A9C3E8", role: "淡蓝" },
+      { hex: "#CDBDEC", role: "淡紫" }, { hex: "#F2F7F4", role: "高光白" }
+    ],
+    thumb: "thumbs/03_玻璃拟态.jpg", full: "03_玻璃拟态.png"
+  },
+  {
+    id: "04", name: "暗色科技", en: "Dark Tech", cat: "tech",
+    keywords: "深色底 · 霓虹描边 · 网格透视",
+    desc: "深蓝黑压住整个画面，霓虹青只出现在边框和数字上。科技感来自「暗处的一点光」，而不是满屏特效。",
+    texture: "霓虹描边 · 网格透视 · 辉光",
+    tags: ["数据仪表盘", "科技产品", "SaaS"],
+    palette: [
+      { hex: "#060D14", role: "深蓝黑" }, { hex: "#0E2230", role: "夜青" },
+      { hex: "#2FE0C8", role: "霓虹青" }, { hex: "#EAF8F5", role: "冷白" }
+    ],
+    thumb: "thumbs/04_暗色科技.jpg", full: "04_暗色科技.png"
+  },
+  {
+    id: "05", name: "自然有机", en: "Nature", cat: "east",
+    keywords: "圆润弧形 · 叶脉剪影 · 柔和渐变",
+    desc: "圆角、叶片和晨雾渐变把自然搬进界面。低对比的绿让人放松，适合需要呼吸感的内容。",
+    texture: "柔和渐变 · 纸质颗粒 · 叶脉曲线",
+    tags: ["生活方式", "园艺", "健康食品"],
+    palette: [
+      { hex: "#F3EFE4", role: "米白" }, { hex: "#8A9A5B", role: "苔藓绿" },
+      { hex: "#4F6B3C", role: "森林绿" }, { hex: "#B08968", role: "原木棕" }
+    ],
+    thumb: "thumbs/05_自然有机.jpg", full: "05_自然有机.png"
+  },
+  {
+    id: "06", name: "复古胶片", en: "Retro", cat: "pop",
+    keywords: "颗粒噪点 · 暖褐滤镜 · 做旧纸感",
+    desc: "旧照片配拍立得边框，暖褐滤镜统一所有画面。像翻开一本旧相册，节奏自然慢下来。",
+    texture: "颗粒噪点 · 做旧边框 · 暖褐滤镜",
+    tags: ["博客", "咖啡", "复古品牌"],
+    palette: [
+      { hex: "#DCC8A8", role: "旧纸" }, { hex: "#8C5A36", role: "焦糖棕" },
+      { hex: "#5C6145", role: "橄榄绿" }, { hex: "#EDDFC4", role: "奶油黄" },
+      { hex: "#7E2A24", role: "暗红" }
+    ],
+    thumb: "thumbs/06_复古胶片.jpg", full: "06_复古胶片.png"
+  },
+  {
+    id: "07", name: "渐变极光", en: "Aurora", cat: "tech",
+    keywords: "流动渐变 · 发光光斑 · 柔和模糊",
+    desc: "极光般的流动渐变铺满首屏，光斑在暗处晕开，配玻璃胶囊按钮。梦幻，但要控制饱和度不显脏。",
+    texture: "流动渐变 · 光斑 · 柔和模糊",
+    tags: ["文创", "互联网产品", "营销页"],
+    palette: [
+      { hex: "#6FE0CF", role: "极光青" }, { hex: "#7F9FE8", role: "星蓝" },
+      { hex: "#B49BEB", role: "暮紫" }, { hex: "#2C4B8C", role: "深夜蓝" }
+    ],
+    thumb: "thumbs/07_渐变极光.jpg", full: "07_渐变极光.png"
+  },
+  {
+    id: "08", name: "杂志排版", en: "Editorial", cat: "micro",
+    keywords: "严格网格 · 超大字号 · 单色强调",
+    desc: "超大号英文直接当图形用，黑白摄影与一条红色短线平衡画面。网格是隐形的秩序。",
+    texture: "严格网格 · 超大字号 · 单色强调",
+    tags: ["博客", "媒体", "设计作品集"],
+    palette: [
+      { hex: "#FBFBFB", role: "纸白" }, { hex: "#8C8C8C", role: "中灰" },
+      { hex: "#171717", role: "墨黑" }, { hex: "#C8332D", role: "朱红" }
+    ],
+    thumb: "thumbs/08_杂志排版.jpg", full: "08_杂志排版.png"
+  },
+  {
+    id: "09", name: "三维黏土", en: "Claymorphism", cat: "pop",
+    keywords: "软糯浮雕 · 慵懒配色 · 立体卡通",
+    desc: "3D 黏土插画和胖圆字体，页面像手办一样可以触摸。柔软阴影撑起可爱的体积感。",
+    texture: "软糯浮雕 · 哑光高光 · 糖果配色",
+    tags: ["儿童产品", "手作", "可爱品牌"],
+    palette: [
+      { hex: "#A9D6C4", role: "薄荷" }, { hex: "#F5EFE0", role: "奶油" },
+      { hex: "#F1D98C", role: "嫩黄" }, { hex: "#7FA98D", role: "豆绿" }
+    ],
+    thumb: "thumbs/09_三维黏土.jpg", full: "09_三维黏土.png"
+  },
+  {
+    id: "10", name: "赛博朋克", en: "Cyberpunk", cat: "tech",
+    keywords: "霓虹发光 · 故障切片 · 高饱和撞色",
+    desc: "霓虹灯管字、故障切片和湿漉漉的街景，高饱和撞色把夜晚点成广告牌。适合强调冲击力。",
+    texture: "霓虹发光 · 故障切片 · 暗角",
+    tags: ["游戏", "潮流", "科技概念站"],
+    palette: [
+      { hex: "#07070F", role: "夜黑" }, { hex: "#FF3FA6", role: "洋红" },
+      { hex: "#2BE3FF", role: "青蓝" }, { hex: "#F4EA4F", role: "霓虹黄" }
+    ],
+    thumb: "thumbs/10_赛博朋克.jpg", full: "10_赛博朋克.png"
+  },
+  {
+    id: "11", name: "孟菲斯几何", en: "Memphis", cat: "pop",
+    keywords: "波点圆角三角 · 高饱和 · 错位拼贴",
+    desc: "圆点、三角、波浪线随意散落，粗圆字与高饱和撞色制造节日感，留白反而是画布。",
+    texture: "硬边几何 · 错位拼贴 · 暖白底",
+    tags: ["少儿教育", "电商促销", "创意活动"],
+    palette: [
+      { hex: "#F6C344", role: "明黄" }, { hex: "#2E86AB", role: "湖蓝" },
+      { hex: "#E4572E", role: "珊瑚红" }, { hex: "#4CA64C", role: "草绿" },
+      { hex: "#FAF5EE", role: "暖白" }
+    ],
+    thumb: "thumbs/11_孟菲斯几何.jpg", full: "11_孟菲斯几何.png"
+  },
+  {
+    id: "12", name: "水墨写意", en: "Ink", cat: "east",
+    keywords: "墨色晕染 · 大面积留白 · 朱砂压角",
+    desc: "一塔、一山、一砚墨，颜色全部收进黑白灰，只留右下朱砂印章点睛。飞白与留白就是画面。",
+    texture: "墨色晕染 · 大面积留白 · 朱砂压角",
+    tags: ["人文", "艺术茶道", "禅意产品"],
+    palette: [
+      { hex: "#F5F2EC", role: "宣白" }, { hex: "#1C1C1C", role: "焦墨" },
+      { hex: "#8A8682", role: "淡墨" }, { hex: "#B23A2C", role: "朱砂" }
+    ],
+    thumb: "thumbs/12_水墨写意.jpg", full: "12_水墨写意.png"
+  },
+  {
+    id: "13", name: "柔和拟物", en: "Neumorphism", cat: "micro",
+    keywords: "同色浮雕 · 双层柔影 · 细腻质感",
+    desc: "同色系卡片和按钮靠双层阴影浮起或凹下，像把光打在纸上。安静耐看，适合长时间停留。",
+    texture: "同色浮雕 · 双层阴影 · 细腻磨砂",
+    tags: ["工具类 App", "阅读", "设置界面"],
+    palette: [
+      { hex: "#E8EBED", role: "石白" }, { hex: "#D2D8DD", role: "浅灰" },
+      { hex: "#93A9BA", role: "灰蓝" }, { hex: "#5E7183", role: "深蓝灰" }
+    ],
+    thumb: "thumbs/13_柔和拟物.jpg", full: "13_柔和拟物.png"
+  },
+  {
+    id: "14", name: "千禧 Y2K", en: "Y2K", cat: "tech",
+    keywords: "金属光泽 · 透明胶囊 · 星星光晕",
+    desc: "镀铬立体字、粉色气泡与星形闪光，把千禧年前后的未来想象塞进一屏。明亮，但不甜腻。",
+    texture: "金属高光 · 玻璃胶囊 · 虹彩光晕",
+    tags: ["潮牌美妆", "时尚", "年轻向内容"],
+    palette: [
+      { hex: "#E7E4EF", role: "雾紫" }, { hex: "#C9C3DC", role: "银灰紫" },
+      { hex: "#A8C7E0", role: "冰蓝" }, { hex: "#F0C6DA", role: "淡粉" },
+      { hex: "#A88FD6", role: "丁香紫" }
+    ],
+    thumb: "thumbs/14_千禧Y2K.jpg", full: "14_千禧Y2K.png"
+  },
+  {
+    id: "15", name: "手绘涂鸦", en: "Hand-drawn", cat: "east",
+    keywords: "松弛线条 · 水彩铺色 · 纸面拼贴",
+    desc: "铅笔线稿加水彩铺色，标题像随手写在纸上，歪斜箭头和贴纸给页面人的温度。",
+    texture: "松弛线条 · 水彩晕染 · 纸张纹理",
+    tags: ["手账", "个人博客", "社区内容"],
+    palette: [
+      { hex: "#F6F1E4", role: "纸白" }, { hex: "#8FA26F", role: "草绿" },
+      { hex: "#B28C55", role: "土黄" }, { hex: "#7B5E3B", role: "茶棕" },
+      { hex: "#CDBFA3", role: "米棕" }
+    ],
+    thumb: "thumbs/15_手绘涂鸦.jpg", full: "15_手绘涂鸦.png"
+  },
+  {
+    id: "16", name: "莫兰迪低饱和", en: "Morandi", cat: "micro",
+    keywords: "灰调柔边 · 低饱和 · 细线框",
+    desc: "灰绿、灰粉、雾蓝全部雾化降饱和，细线框与宋体标题撑起克制。高级感来自「少」和「灰」。",
+    texture: "低饱和雾化 · 细线框 · 柔边阴影",
+    tags: ["家居", "服装", "高端品牌官网"],
+    palette: [
+      { hex: "#EFEBE3", role: "燕麦" }, { hex: "#98A583", role: "脏草绿" },
+      { hex: "#C7ADA6", role: "灰粉" }, { hex: "#9DABB9", role: "雾灰蓝" },
+      { hex: "#D9D2C4", role: "灰米" }
+    ],
+    thumb: "thumbs/16_莫兰迪.jpg", full: "16_莫兰迪.png"
+  }
+];
+
+/* ============================================================
+   八种艺术流派（园林题材风格转译，图片提取自源 docx）
+   ============================================================ */
+const ART = [
+  {
+    id: "01", name: "原版形态", en: "ORIGINAL 3D", period: "原始实景 · 3D 写实", kind: "基准形态",
+    desc: "保留原稿中宝塔、湖石假山、林木、凉亭与水面的真实空间关系，在写实基础上强化光影、体积与立体空间感，作为其余流派风格对比的基准形态。",
+    thumb: "thumbs/art/01_原版形态.jpg", full: "art/01_原版形态.jpg"
+  },
+  {
+    id: "02", name: "波普艺术", en: "POP ART", period: "1950s", kind: "园林实景",
+    desc: "以高饱和原色、粗黑轮廓和印刷网点重新组织园林元素，色彩明快、线条概括，具有 1950 年代商业漫画与广告海报式的视觉冲击力。",
+    thumb: "thumbs/art/02_波普艺术.jpg", full: "art/02_波普艺术.jpg"
+  },
+  {
+    id: "03", name: "印象派", en: "IMPRESSIONISM", period: "1870s", kind: "园林实景",
+    desc: "弱化精确轮廓，以短促并置的笔触和明亮光斑表现空气与光线的闪烁，色彩朦胧混合，重在捕捉户外自然光下的瞬间氛围。",
+    thumb: "thumbs/art/03_印象派.jpg", full: "art/03_印象派.jpg"
+  },
+  {
+    id: "04", name: "风格派", en: "DE STIJL", period: "1917", kind: "纯抽象构成",
+    desc: "以水平与垂直的黑色粗直线分割画面，仅用红、黄、蓝三原色与黑、白、灰构成矩形色块，摒弃曲线与写实物象，追求理性、均衡的几何秩序。",
+    thumb: "thumbs/art/04_风格派.jpg", full: "art/04_风格派.jpg"
+  },
+  {
+    id: "05", name: "浮世绘", en: "UKIYO-E", period: "江户时代（EDO）", kind: "园林实景",
+    desc: "以墨线勾勒、平涂色块呈现，采用靛蓝、松绿、土黄、朱红等传统版画配色，并带有木刻线条理与和纸质感；山水、云气与水波以层叠横线表现。",
+    thumb: "thumbs/art/05_浮世绘.jpg", full: "art/05_浮世绘.jpg"
+  },
+  {
+    id: "06", name: "构成主义", en: "CONSTRUCTIVISM", period: "1920s", kind: "纯抽象构成",
+    desc: "以红、黑、米白的矩形、圆形、三角形与斜向杆件相互穿插拼接，强调力学平衡、方向感与动态张力，带有早期印刷海报的粗犷结构感。",
+    thumb: "thumbs/art/06_构成主义.jpg", full: "art/06_构成主义.jpg"
+  },
+  {
+    id: "07", name: "超现实主义", en: "SURREALISM", period: "20 世纪前期", kind: "园林实景",
+    desc: "在园林实景基础上引入梦境化的错位与氛围：月夜、卷曲云气与夸张光影使熟悉的塔、石、林产生陌生感，形成超现实的幻想空间。",
+    thumb: "thumbs/art/07_超现实主义.jpg", full: "art/07_超现实主义.jpg"
+  },
+  {
+    id: "08", name: "瑞士国际主义", en: "SWISS INTERNATIONALISM", period: "20 世纪中期", kind: "平面排版示意",
+    desc: "以严格的网格系统、大面积留白、左对齐秩序与无衬线字体为特征，黑白灰为主、一抹红色强调，几何图形与排版区块按比例对齐，清爽理性、高度秩序化。",
+    thumb: "thumbs/art/08_瑞士国际主义.jpg", full: "art/08_瑞士国际主义.jpg"
+  }
+];
+
+/* ============================================================
+   界面风格（与前端 16 / 艺术流派 8 去重后保留 43 项）
+   ============================================================ */
+const UI = [
+  {
+    "id": "04",
+    "name": "粗野主义",
+    "cat": "brutal",
+    "desc": "粗黑边框与原始排版，刻意反精致。",
+    "full": "艺术风格图/04_粗野主义.jpg",
+    "thumb": "thumbs/style/04_粗野主义.jpg"
+  },
+  {
+    "id": "05",
+    "name": "3D超写实",
+    "cat": "nature",
+    "desc": "真实材质与光影，接近实拍的立体感。",
+    "full": "艺术风格图/05_3D超写实.jpg",
+    "thumb": "thumbs/style/05_3D超写实.jpg"
+  },
+  {
+    "id": "06",
+    "name": "明快块状",
+    "cat": "brutal",
+    "desc": "高对比大色块，信息分区利落。",
+    "full": "艺术风格图/06_明快块状.jpg",
+    "thumb": "thumbs/style/06_明快块状.jpg"
+  },
+  {
+    "id": "07",
+    "name": "深色模式OLED",
+    "cat": "ui",
+    "desc": "纯黑底与高亮点缀，沉浸且省电。",
+    "full": "艺术风格图/07_深色模式OLED.jpg",
+    "thumb": "thumbs/style/07_深色模式OLED.jpg"
+  },
+  {
+    "id": "11",
+    "name": "复古未来主义",
+    "cat": "retro",
+    "desc": "旧科幻海报式的怀旧未来感。",
+    "full": "艺术风格图/11_复古未来主义.jpg",
+    "thumb": "thumbs/style/11_复古未来主义.jpg"
+  },
+  {
+    "id": "12",
+    "name": "扁平设计",
+    "cat": "ui",
+    "desc": "去掉阴影和渐变，纯色块与图标。",
+    "full": "艺术风格图/12_扁平设计.jpg",
+    "thumb": "thumbs/style/12_扁平设计.jpg"
+  },
+  {
+    "id": "13",
+    "name": "拟物化",
+    "cat": "morph",
+    "desc": "皮革、金属、纸张等真实材质隐喻。",
+    "full": "艺术风格图/13_拟物化.jpg",
+    "thumb": "thumbs/style/13_拟物化.jpg"
+  },
+  {
+    "id": "14",
+    "name": "液态玻璃",
+    "cat": "morph",
+    "desc": "流动玻璃质感，折射与高光更强。",
+    "full": "艺术风格图/14_液态玻璃.jpg",
+    "thumb": "thumbs/style/14_液态玻璃.jpg"
+  },
+  {
+    "id": "15",
+    "name": "动效驱动",
+    "cat": "ui",
+    "desc": "以运动与转场主导视觉节奏。",
+    "full": "艺术风格图/15_动效驱动.jpg",
+    "thumb": "thumbs/style/15_动效驱动.jpg"
+  },
+  {
+    "id": "19",
+    "name": "柔和界面演进",
+    "cat": "morph",
+    "desc": "低对比柔光与大圆角，温和耐看。",
+    "full": "艺术风格图/19_柔和界面演进.jpg",
+    "thumb": "thumbs/style/19_柔和界面演进.jpg"
+  },
+  {
+    "id": "38",
+    "name": "新粗野主义",
+    "cat": "brutal",
+    "desc": "粗野主义的彩色、贴纸化升级。",
+    "full": "艺术风格图/38_新粗野主义.jpg",
+    "thumb": "thumbs/style/38_新粗野主义.jpg"
+  },
+  {
+    "id": "39",
+    "name": "便当盒网格",
+    "cat": "brutal",
+    "desc": "模块化格子布局，信息整齐有趣。",
+    "full": "艺术风格图/39_便当盒网格.jpg",
+    "thumb": "thumbs/style/39_便当盒网格.jpg"
+  },
+  {
+    "id": "42",
+    "name": "自然亲生命",
+    "cat": "nature",
+    "desc": "植物、木色与自然光，松弛治愈。",
+    "full": "艺术风格图/42_自然亲生命.jpg",
+    "thumb": "thumbs/style/42_自然亲生命.jpg"
+  },
+  {
+    "id": "43",
+    "name": "AI原生界面",
+    "cat": "ui",
+    "desc": "对话与生成式交互主导的新界面。",
+    "full": "艺术风格图/43_AI原生界面.jpg",
+    "thumb": "thumbs/style/43_AI原生界面.jpg"
+  },
+  {
+    "id": "45",
+    "name": "蒸汽波",
+    "cat": "retro",
+    "desc": "粉紫渐变、棕榈与网格的复古梦境。",
+    "full": "艺术风格图/45_蒸汽波.jpg",
+    "thumb": "thumbs/style/45_蒸汽波.jpg"
+  },
+  {
+    "id": "46",
+    "name": "维度分层",
+    "cat": "ui",
+    "desc": "多层景深与悬浮卡片，空间层次。",
+    "full": "艺术风格图/46_维度分层.jpg",
+    "thumb": "thumbs/style/46_维度分层.jpg"
+  },
+  {
+    "id": "48",
+    "name": "动态排版",
+    "cat": "type",
+    "desc": "文字本身运动，成为主视觉。",
+    "full": "艺术风格图/48_动态排版.jpg",
+    "thumb": "thumbs/style/48_动态排版.jpg"
+  },
+  {
+    "id": "51",
+    "name": "科幻HUD界面",
+    "cat": "ui",
+    "desc": "扫描线、数据环与冷光，未来座舱。",
+    "full": "艺术风格图/51_科幻HUD界面.jpg",
+    "thumb": "thumbs/style/51_科幻HUD界面.jpg"
+  },
+  {
+    "id": "52",
+    "name": "像素艺术",
+    "cat": "retro",
+    "desc": "8-bit 像素颗粒，游戏怀旧感。",
+    "full": "艺术风格图/52_像素艺术.jpg",
+    "thumb": "thumbs/style/52_像素艺术.jpg"
+  },
+  {
+    "id": "55",
+    "name": "空间计算界面",
+    "cat": "ui",
+    "desc": "空间窗口与玻璃材质，沉浸式界面。",
+    "full": "艺术风格图/55_空间计算界面.jpg",
+    "thumb": "thumbs/style/55_空间计算界面.jpg"
+  },
+  {
+    "id": "56",
+    "name": "电子墨水纸质",
+    "cat": "nature",
+    "desc": "纸感底色与墨色，适合长阅读。",
+    "full": "艺术风格图/56_电子墨水纸质.jpg",
+    "thumb": "thumbs/style/56_电子墨水纸质.jpg"
+  },
+  {
+    "id": "57",
+    "name": "Z世代极繁主义",
+    "cat": "retro",
+    "desc": "贴纸、涂鸦与高饱和，信息爆炸。",
+    "full": "艺术风格图/57_Z世代极繁主义.jpg",
+    "thumb": "thumbs/style/57_Z世代极繁主义.jpg"
+  },
+  {
+    "id": "58",
+    "name": "仿生有机2.0",
+    "cat": "nature",
+    "desc": "细胞与流体形态的有机曲线。",
+    "full": "艺术风格图/58_仿生有机2.0.jpg",
+    "thumb": "thumbs/style/58_仿生有机2.0.jpg"
+  },
+  {
+    "id": "59",
+    "name": "反打磨原始质感",
+    "cat": "nature",
+    "desc": "噪点、粗糙边缘与手工痕迹。",
+    "full": "艺术风格图/59_反打磨原始质感.jpg",
+    "thumb": "thumbs/style/59_反打磨原始质感.jpg"
+  },
+  {
+    "id": "61",
+    "name": "自然提炼",
+    "cat": "nature",
+    "desc": "把自然形态抽象成简洁图形。",
+    "full": "艺术风格图/61_自然提炼.jpg",
+    "thumb": "thumbs/style/61_自然提炼.jpg"
+  },
+  {
+    "id": "65",
+    "name": "渐变网格",
+    "cat": "retro",
+    "desc": "Mesh 渐变，柔和流动的色彩。",
+    "full": "艺术风格图/65_渐变网格.jpg",
+    "thumb": "thumbs/style/65_渐变网格.jpg"
+  },
+  {
+    "id": "67",
+    "name": "色差RGB分离",
+    "cat": "retro",
+    "desc": "红蓝错位的故障与印刷感。",
+    "full": "艺术风格图/67_色差RGB分离.jpg",
+    "thumb": "thumbs/style/67_色差RGB分离.jpg"
+  },
+  {
+    "id": "70",
+    "name": "极简单色移动",
+    "cat": "type",
+    "desc": "单色与极简布局的移动端。",
+    "full": "艺术风格图/70_极简单色移动.jpg",
+    "thumb": "thumbs/style/70_极简单色移动.jpg"
+  },
+  {
+    "id": "71",
+    "name": "现代深色影院移动",
+    "cat": "ui",
+    "desc": "深色底与影视级光影。",
+    "full": "艺术风格图/71_现代深色影院移动.jpg",
+    "thumb": "thumbs/style/71_现代深色影院移动.jpg"
+  },
+  {
+    "id": "72",
+    "name": "精品SaaS移动",
+    "cat": "ui",
+    "desc": "精致卡片与柔和渐变的 SaaS 风。",
+    "full": "艺术风格图/72_精品SaaS移动.jpg",
+    "thumb": "thumbs/style/72_精品SaaS移动.jpg"
+  },
+  {
+    "id": "73",
+    "name": "终端命令行移动",
+    "cat": "ui",
+    "desc": "等宽字体与终端绿，极客感。",
+    "full": "艺术风格图/73_终端命令行移动.jpg",
+    "thumb": "thumbs/style/73_终端命令行移动.jpg"
+  },
+  {
+    "id": "74",
+    "name": "动态粗野移动",
+    "cat": "brutal",
+    "desc": "粗野排版与动效的移动版。",
+    "full": "艺术风格图/74_动态粗野移动.jpg",
+    "thumb": "thumbs/style/74_动态粗野移动.jpg"
+  },
+  {
+    "id": "75",
+    "name": "扁平触控移动",
+    "cat": "ui",
+    "desc": "大按钮与扁平图标的触控优先。",
+    "full": "艺术风格图/75_扁平触控移动.jpg",
+    "thumb": "thumbs/style/75_扁平触控移动.jpg"
+  },
+  {
+    "id": "76",
+    "name": "材质3表现力",
+    "cat": "morph",
+    "desc": "Material 3 的动态色彩与圆角。",
+    "full": "艺术风格图/76_材质3表现力.jpg",
+    "thumb": "thumbs/style/76_材质3表现力.jpg"
+  },
+  {
+    "id": "77",
+    "name": "新粗野移动",
+    "cat": "brutal",
+    "desc": "彩色粗野卡片与贴纸元素。",
+    "full": "艺术风格图/77_新粗野移动.jpg",
+    "thumb": "thumbs/style/77_新粗野移动.jpg"
+  },
+  {
+    "id": "78",
+    "name": "粗排版海报移动",
+    "cat": "type",
+    "desc": "巨大字体与海报式构图。",
+    "full": "艺术风格图/78_粗排版海报移动.jpg",
+    "thumb": "thumbs/style/78_粗排版海报移动.jpg"
+  },
+  {
+    "id": "79",
+    "name": "学院学术移动",
+    "cat": "type",
+    "desc": "衬线字体与学院式排版。",
+    "full": "艺术风格图/79_学院学术移动.jpg",
+    "thumb": "thumbs/style/79_学院学术移动.jpg"
+  },
+  {
+    "id": "80",
+    "name": "赛博移动HUD",
+    "cat": "retro",
+    "desc": "霓虹 HUD 与数据面板。",
+    "full": "艺术风格图/80_赛博移动HUD.jpg",
+    "thumb": "thumbs/style/80_赛博移动HUD.jpg"
+  },
+  {
+    "id": "81",
+    "name": "比特币DeFi移动",
+    "cat": "ui",
+    "desc": "深色金融界面与霓虹绿。",
+    "full": "艺术风格图/81_比特币DeFi移动.jpg",
+    "thumb": "thumbs/style/81_比特币DeFi移动.jpg"
+  },
+  {
+    "id": "82",
+    "name": "黏土拟态移动",
+    "cat": "morph",
+    "desc": "黏土质感与圆润卡片的移动端。",
+    "full": "艺术风格图/82_黏土拟态移动.jpg",
+    "thumb": "thumbs/style/82_黏土拟态移动.jpg"
+  },
+  {
+    "id": "83",
+    "name": "企业SaaS移动",
+    "cat": "ui",
+    "desc": "克制蓝灰与数据卡片的商务风。",
+    "full": "艺术风格图/83_企业SaaS移动.jpg",
+    "thumb": "thumbs/style/83_企业SaaS移动.jpg"
+  },
+  {
+    "id": "84",
+    "name": "手绘草图移动",
+    "cat": "nature",
+    "desc": "手绘线稿与纸张纹理，随手笔记感。",
+    "full": "艺术风格图/84_手绘草图移动.jpg",
+    "thumb": "thumbs/style/84_手绘草图移动.jpg"
+  },
+  {
+    "id": "85",
+    "name": "新拟态移动",
+    "cat": "morph",
+    "desc": "同色浮雕的移动端布局。",
+    "full": "艺术风格图/85_新拟态移动.jpg",
+    "thumb": "thumbs/style/85_新拟态移动.jpg"
+  }
+];
+
+const CATS = [
+  { id: "all", label: "全部" },
+  { id: "east", label: "东方意境" },
+  { id: "micro", label: "简约质感" },
+  { id: "tech", label: "科技未来" },
+  { id: "pop", label: "复古趣味" }
+];
+
+const $ = (sel, el = document) => el.querySelector(sel);
+const $$ = (sel, el = document) => Array.from(el.querySelectorAll(sel));
+const pad2 = n => String(n).padStart(2, "0");
+
+/* ---------------- filters ---------------- */
+const filtersEl = $("#filters");
+let activeCat = "all";
+
+CATS.forEach(cat => {
+  const n = cat.id === "all" ? STYLES.length : STYLES.filter(s => s.cat === cat.id).length;
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "chip" + (cat.id === "all" ? " is-active" : "");
+  btn.dataset.cat = cat.id;
+  btn.innerHTML = `${cat.label}<span>${pad2(n)}</span>`;
+  btn.setAttribute("aria-pressed", cat.id === "all" ? "true" : "false");
+  filtersEl.appendChild(btn);
+});
+
+filtersEl.addEventListener("click", e => {
+  const btn = e.target.closest(".chip");
+  if (!btn) return;
+  activeCat = btn.dataset.cat;
+  $$(".chip", filtersEl).forEach(b => {
+    const on = b === btn;
+    b.classList.toggle("is-active", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  $$(".card", grid).forEach((card, i) => {
+    const show = activeCat === "all" || card.dataset.cat === activeCat;
+    card.style.display = show ? "" : "none";
+    if (show) {
+      card.style.animation = "none";
+      // restart entrance animation on filter change
+      void card.offsetWidth;
+      card.style.animation = "";
+      card.style.animationDelay = (i % 6) * 35 + "ms";
+    }
+  });
+});
+
+/* ---------------- gallery grid ---------------- */
+const grid = $("#grid");
+
+STYLES.forEach((s, i) => {
+  const card = document.createElement("article");
+  card.className = "card";
+  card.dataset.cat = s.cat;
+  card.style.animationDelay = (i % 6) * 45 + "ms";
+  card.innerHTML = `
+    <button class="thumb" type="button" data-idx="${i}" aria-label="查看「${s.name}」原图">
+      <img src="${s.thumb}" alt="${s.name} 风格示意" loading="lazy" width="1100" height="619">
+      <span class="badge">${s.id}</span>
+      <span class="zoom">查看原图</span>
+    </button>
+    <div class="card-body">
+      <div class="title-row"><h3>${s.name}</h3><span class="en">${s.en}</span></div>
+      <p class="kw">${s.keywords}</p>
+      <p class="desc">${s.desc}</p>
+      <div class="swatches" aria-label="参考配色">${s.palette.map(p =>
+        `<button class="swatch" type="button" style="--c:${p.hex}" data-hex="${p.hex}" title="${p.role} ${p.hex} · 点击复制" aria-label="复制色值 ${p.hex}"></button>`
+      ).join("")}</div>
+      <div class="meta">
+        <span class="tex">${s.texture}</span>
+        <div class="tags">${s.tags.map(t => `<span>${t}</span>`).join("")}</div>
+      </div>
+    </div>`;
+  grid.appendChild(card);
+});
+
+/* ---------------- palette board ---------------- */
+const board = $("#paletteBoard");
+STYLES.forEach(s => {
+  const row = document.createElement("div");
+  row.className = "p-row";
+  row.innerHTML = `
+    <div class="p-name"><span class="p-num">${s.id}</span><b>${s.name}</b><small>${s.en}</small></div>
+    <div class="p-swatches">${s.palette.map(p => `
+      <button class="p-swatch" type="button" data-hex="${p.hex}" style="--c:${p.hex}" title="${p.role} ${p.hex} · 点击复制">
+        <i></i><b>${p.role}</b><em>${p.hex}</em>
+      </button>`).join("")}
+    </div>`;
+  board.appendChild(row);
+});
+
+/* ---------------- art movements grid ---------------- */
+const artGrid = $("#artGrid");
+
+ART.forEach((a, i) => {
+  const card = document.createElement("article");
+  card.className = "art-card";
+  card.style.animationDelay = (i % 4) * 50 + "ms";
+  card.innerHTML = `
+    <button class="art-thumb" type="button" data-art="${i}" aria-label="查看「${a.name}」原图">
+      <img src="${a.thumb}" alt="${a.name} 风格示意" loading="lazy" width="760" height="1013">
+      <span class="badge">${a.id}</span>
+      <span class="zoom">查看原图</span>
+    </button>
+    <div class="art-body">
+      <div class="art-title"><h3>${a.name}</h3><span class="en">${a.en}</span></div>
+      <p class="art-period">${a.period}</p>
+      <p class="art-desc">${a.desc}</p>
+      <div class="art-meta"><span class="art-kind">${a.kind}</span><span class="art-idx">${a.id} / 08</span></div>
+    </div>`;
+  artGrid.appendChild(card);
+});
+
+
+/* ---------------- UI style library ---------------- */
+const UI_CATS = [
+  { id: "all", label: "全部" },
+  { id: "morph", label: "拟态质感" },
+  { id: "brutal", label: "粗野几何" },
+  { id: "retro", label: "复古潮流" },
+  { id: "nature", label: "自然材质" },
+  { id: "type", label: "排版字体" },
+  { id: "ui", label: "界面科技" }
+];
+const UI_CAT_LABEL = Object.fromEntries(UI_CATS.map(c => [c.id, c.label]));
+const uiGrid = $("#uiGrid");
+const uiFilters = $("#uiFilters");
+const uiSearch = $("#uiSearch");
+const uiCount = $("#uiCount");
+let uiActive = "all";
+let uiQuery = "";
+
+UI_CATS.forEach(cat => {
+  const n = cat.id === "all" ? UI.length : UI.filter(s => s.cat === cat.id).length;
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "chip" + (cat.id === "all" ? " is-active" : "");
+  b.dataset.cat = cat.id;
+  b.innerHTML = `${cat.label}<span>${pad2(n)}</span>`;
+  b.setAttribute("aria-pressed", cat.id === "all" ? "true" : "false");
+  uiFilters.appendChild(b);
+});
+
+UI.forEach((s, i) => {
+  const card = document.createElement("article");
+  card.className = "ui-card";
+  card.dataset.cat = s.cat;
+  card.dataset.search = (s.name + " " + UI_CAT_LABEL[s.cat] + " " + s.desc).toLowerCase();
+  card.style.animationDelay = (i % 8) * 25 + "ms";
+  card.innerHTML = `
+    <button class="ui-thumb" type="button" data-ui="${i}" aria-label="查看「${s.name}」原图">
+      <img src="${s.thumb}" alt="${s.name} 风格示意" loading="lazy" width="1000" height="1333">
+      <span class="badge">${s.id}</span>
+      <span class="zoom">查看原图</span>
+    </button>
+    <div class="ui-body"><h3>${s.name}</h3><span class="ui-cat">${UI_CAT_LABEL[s.cat]}</span></div>`;
+  uiGrid.appendChild(card);
+});
+
+function applyUI() {
+  let shown = 0;
+  $$(".ui-card", uiGrid).forEach(card => {
+    const okCat = uiActive === "all" || card.dataset.cat === uiActive;
+    const okQuery = !uiQuery || card.dataset.search.includes(uiQuery);
+    const show = okCat && okQuery;
+    card.style.display = show ? "" : "none";
+    if (show) shown++;
+  });
+  uiCount.textContent = `显示 ${shown} / ${UI.length}`;
+  let empty = $(".empty", uiGrid);
+  if (shown === 0) {
+    if (!empty) {
+      empty = document.createElement("p");
+      empty.className = "empty";
+      empty.textContent = "没有匹配的风格，试试其他关键词或分类。";
+      uiGrid.appendChild(empty);
+    }
+  } else if (empty) {
+    empty.remove();
+  }
+}
+
+uiFilters.addEventListener("click", e => {
+  const b = e.target.closest(".chip");
+  if (!b) return;
+  uiActive = b.dataset.cat;
+  $$(".chip", uiFilters).forEach(x => {
+    const on = x === b;
+    x.classList.toggle("is-active", on);
+    x.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  applyUI();
+});
+uiSearch.addEventListener("input", () => {
+  uiQuery = uiSearch.value.trim().toLowerCase();
+  applyUI();
+});
+applyUI();
+
+/* ---------------- lightbox ---------------- */
+const lb = $("#lightbox");
+const lbImg = $("#lbImg");
+const lbTitle = $("#lbTitle");
+const lbCount = $("#lbCount");
+const lbInfo = $("#lbInfo");
+const lbPrev = $("#lbPrev");
+const lbNext = $("#lbNext");
+const lbClose = $("#lbClose");
+const lbScroll = $("#lbScroll");
+
+let lbMode = "style";
+let lbIndex = 0;
+let lastFocus = null;
+
+function setOpen(open) {
+  lb.classList.toggle("is-open", open);
+  lb.setAttribute("aria-hidden", open ? "false" : "true");
+  document.body.style.overflow = open ? "hidden" : "";
+  if (open) {
+    lastFocus = document.activeElement;
+    lbClose.focus({ preventScroll: true });
+  } else if (lastFocus) {
+    lastFocus.focus({ preventScroll: true });
+  }
+}
+
+function openStyle(i) {
+  const s = STYLES[i];
+  lbMode = "style";
+  lbIndex = i;
+  lb.classList.remove("is-overview");
+  lbImg.src = s.full;
+  lbImg.alt = s.name + " 风格示意（原图）";
+  lbTitle.innerHTML = `${s.name}<small>${s.en}</small>`;
+  lbCount.textContent = `${pad2(i + 1)} / ${pad2(STYLES.length)}`;
+  lbInfo.innerHTML = `
+    <div class="lb-desc">
+      <b>${s.keywords}</b>
+      <p>${s.desc}</p>
+    </div>
+    <div class="lb-side">
+      <div class="lb-palette">${s.palette.map(p =>
+        `<button type="button" data-hex="${p.hex}" style="--c:${p.hex}" title="${p.role} ${p.hex} · 点击复制" aria-label="复制 ${p.hex}"></button>`
+      ).join("")}</div>
+      <span class="lb-hint">${s.texture} · 点色块复制色值</span>
+    </div>`;
+  lbScroll.scrollTop = 0;
+  setOpen(true);
+}
+
+function openOverview() {
+  lbMode = "overview";
+  lb.classList.add("is-overview");
+  lbImg.src = "前端风格对照图集.png";
+  lbImg.alt = "16 种前端风格对照图集（完整版）";
+  lbTitle.innerHTML = `风格总览<small>OVERVIEW · 16 STYLES</small>`;
+  lbCount.textContent = "OVERVIEW";
+  lbInfo.innerHTML = `<span class="lb-hint">上下滚动查看全部 16 种风格 · Esc 关闭 · 点击空白处关闭</span>`;
+  lbScroll.scrollTop = 0;
+  setOpen(true);
+}
+
+function openArt(i) {
+  const a = ART[i];
+  lbMode = "art";
+  lbIndex = i;
+  lb.classList.remove("is-overview");
+  lbImg.src = a.full;
+  lbImg.alt = a.name + "（原图）";
+  lbTitle.innerHTML = `${a.name}<small>${a.en}</small>`;
+  lbCount.textContent = `${pad2(i + 1)} / 08`;
+  lbInfo.innerHTML = `
+    <div class="lb-desc">
+      <b>${a.period} · ${a.kind}</b>
+      <p>${a.desc}</p>
+    </div>
+    <div class="lb-side">
+      <span class="lb-hint">八种艺术流派 · 园林转译 · ← / → 切换</span>
+    </div>`;
+  lbScroll.scrollTop = 0;
+  setOpen(true);
+}
+
+function openUI(i) {
+  const s = UI[i];
+  lbMode = "ui";
+  lbIndex = i;
+  lb.classList.remove("is-overview");
+  lbImg.src = s.full;
+  lbImg.alt = s.name + "（原图）";
+  lbTitle.innerHTML = `${s.name}<small>${UI_CAT_LABEL[s.cat]}</small>`;
+  lbCount.textContent = `${pad2(i + 1)} / ${UI.length}`;
+  lbInfo.innerHTML = `
+    <div class="lb-desc">
+      <b>${UI_CAT_LABEL[s.cat]} · ${s.id}</b>
+      <p>${s.desc}</p>
+    </div>
+    <div class="lb-side">
+      <span class="lb-hint">界面风格 · ← / → 切换</span>
+    </div>`;
+  lbScroll.scrollTop = 0;
+  setOpen(true);
+}
+
+function step(dir) {
+  if (lbMode === "style") {
+    openStyle((lbIndex + dir + STYLES.length) % STYLES.length);
+  } else if (lbMode === "art") {
+    openArt((lbIndex + dir + ART.length) % ART.length);
+  } else if (lbMode === "ui") {
+    openUI((lbIndex + dir + UI.length) % UI.length);
+  }
+}
+
+lbClose.addEventListener("click", () => setOpen(false));
+lbPrev.addEventListener("click", () => step(-1));
+lbNext.addEventListener("click", () => step(1));
+
+lb.addEventListener("click", e => {
+  if (e.target === lb || e.target === lbScroll || e.target.classList.contains("lightbox-stage")) {
+    setOpen(false);
+  }
+});
+
+document.addEventListener("keydown", e => {
+  if (!lb.classList.contains("is-open")) return;
+  if (e.key === "Escape") setOpen(false);
+  else if (e.key === "ArrowLeft") step(-1);
+  else if (e.key === "ArrowRight") step(1);
+});
+
+$("#overviewBtn").addEventListener("click", openOverview);
+$("#overviewBtn2").addEventListener("click", openOverview);
+$("#stripOpen").addEventListener("click", openOverview);
+
+grid.addEventListener("click", e => {
+  const thumb = e.target.closest(".thumb");
+  if (!thumb) return;
+  openStyle(Number(thumb.dataset.idx));
+});
+
+artGrid.addEventListener("click", e => {
+  const thumb = e.target.closest(".art-thumb");
+  if (!thumb) return;
+  openArt(Number(thumb.dataset.art));
+});
+
+uiGrid.addEventListener("click", e => {
+  const thumb = e.target.closest(".ui-thumb");
+  if (!thumb) return;
+  openUI(Number(thumb.dataset.ui));
+});
+
+/* ---------------- copy hex ---------------- */
+const toast = $("#toast");
+let toastTimer = 0;
+
+function showToast(msg) {
+  toast.textContent = msg;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 1800);
+}
+
+async function copyHex(hex) {
+  const value = hex.toUpperCase();
+  try {
+    await navigator.clipboard.writeText(value);
+    showToast(`已复制 ${value}`);
+  } catch (err) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = value;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+      showToast(`已复制 ${value}`);
+    } catch (err2) {
+      showToast("复制失败，请手动选择色值");
+    }
+  }
+}
+
+document.addEventListener("click", e => {
+  const target = e.target.closest("[data-hex]");
+  if (target) copyHex(target.dataset.hex);
+});
+</script>
+</body>
+</html>
